@@ -57,9 +57,8 @@ const ENTITY_SPECS = {
       },
       {
         name: "category",
-        type: "enum",
-        hint: "project type",
-        options: ["Full-Stack", "Frontend", "Backend", "AI/ML", "Mobile", "Tooling"],
+        type: "text",
+        hint: "one of the categories shown in the form, e.g. 'Web Application'",
       },
       { name: "techStack", type: "list", hint: "3-6 technologies actually used" },
       { name: "features", type: "list", hint: "3-6 concrete capabilities, no fluff" },
@@ -81,7 +80,7 @@ const ENTITY_SPECS = {
         hint: "400-700 words in markdown, use ## headings, short paragraphs, fenced code where useful",
         required: true,
       },
-      { name: "category", type: "text", hint: "one word or short phrase, e.g. Engineering" },
+      { name: "category", type: "text", hint: "one of the form's category options, e.g. Tutorial" },
       { name: "tags", type: "list", hint: "3-5 lowercase technical tags" },
       { name: "readingTime", type: "text", hint: "e.g. '6 min read'" },
     ],
@@ -91,12 +90,7 @@ const ENTITY_SPECS = {
     fields: [
       { name: "organization", type: "text", hint: "company or team name", required: true },
       { name: "role", type: "text", hint: "job title", required: true },
-      {
-        name: "employmentType",
-        type: "enum",
-        hint: "contract type",
-        options: ["Internship", "Full-time", "Part-time", "Contract", "Freelance", "Training"],
-      },
+      { name: "employmentType", type: "text", hint: "e.g. Full-time, Part-time, Contract" },
       { name: "location", type: "text", hint: "e.g. Remote, or city, country" },
       { name: "startDate", type: "text", hint: "e.g. 'Jul 2026'", required: true },
       { name: "endDate", type: "text", hint: "'Present' when ongoing, otherwise 'Oct 2026'" },
@@ -131,9 +125,10 @@ const ENTITY_SPECS = {
     label: "certification",
     fields: [
       { name: "title", type: "text", hint: "certification name", required: true },
-      { name: "issuer", type: "text", hint: "organisation that issued it" },
+      { name: "issuer", type: "text", hint: "organisation that issued it", required: true },
       { name: "year", type: "text", hint: "4-digit year" },
       { name: "credentialUrl", type: "url", hint: "verification link, omit if none" },
+      { name: "accentColor", type: "text", hint: "hex colour for the card, e.g. #38BDF8" },
     ],
   },
   skill: {
@@ -161,7 +156,7 @@ const ENTITY_SPECS = {
     fields: [
       { name: "title", type: "text", hint: "3-4 words", required: true },
       { name: "description", type: "text", hint: "2 sentences, what the client gets", required: true },
-      { name: "icon", type: "text", hint: "font-awesome class, e.g. fa-solid fa-code" },
+      { name: "icon", type: "text", hint: "one lucide icon name from lucide.dev, e.g. Briefcase" },
     ],
   },
   testimonial: {
@@ -179,6 +174,7 @@ const ENTITY_SPECS = {
       { name: "value", type: "text", hint: "short figure like '5+' or '100+'", required: true },
       { name: "label", type: "text", hint: "what the figure counts", required: true },
       { name: "description", type: "text", hint: "one clarifying sentence" },
+      { name: "icon", type: "text", hint: "one lucide icon name from lucide.dev, e.g. BarChart" },
     ],
   },
   hero: {
@@ -195,11 +191,14 @@ const ENTITY_SPECS = {
         required: true,
       },
       { name: "availabilityLabel", type: "text", hint: "e.g. 'Available for remote work'" },
+      { name: "tagline", type: "text", hint: "short one-liner shown under the name" },
+      { name: "rotatorLines", type: "list", hint: "3-4 short rotating role lines, e.g. Full-Stack Developer, UI Engineer" },
     ],
   },
   about: {
     label: "about section",
     fields: [
+      { name: "label", type: "text", hint: "mono label shown above the heading, e.g. 'About Me'" },
       { name: "heading", type: "text", hint: "short heading" },
       { name: "paragraphs", type: "list", hint: "3-4 paragraphs, first person, no clichés" },
       { name: "signature", type: "text", hint: "a short personal motto" },
@@ -220,6 +219,29 @@ const ENTITY_SPECS = {
       { name: "metaTitle", type: "text", hint: "SEO title, max 60 characters" },
       { name: "metaDescription", type: "text", hint: "SEO description, max 160 characters" },
       { name: "keywords", type: "list", hint: "5-8 lowercase search keywords" },
+    ],
+  },
+  contact: {
+    label: "contact details",
+    fields: [
+      { name: "email", type: "text", hint: "email address, only when given in the notes" },
+      { name: "phone", type: "text", hint: "phone number, only when given in the notes" },
+      { name: "location", type: "text", hint: "e.g. Dhaka, Bangladesh" },
+      { name: "availability", type: "text", hint: "short status line, e.g. 'Available for hire'" },
+    ],
+  },
+  footer: {
+    label: "footer copy",
+    fields: [
+      { name: "tagline", type: "text", hint: "short line under the logo, e.g. 'Full-Stack Developer'" },
+      { name: "description", type: "longText", hint: "1-2 sentences about the developer" },
+      { name: "navigationHeading", type: "text", hint: "column heading, e.g. 'Navigate'" },
+      { name: "elsewhereHeading", type: "text", hint: "column heading, e.g. 'Elsewhere'" },
+      { name: "resumeLabel", type: "text", hint: "link label, e.g. 'Résumé / CV'" },
+      { name: "ctaLabel", type: "text", hint: "contact link label, e.g. 'Start a project'" },
+      { name: "copyright", type: "text", hint: "copyright line; keep the {year} and {name} tokens" },
+      { name: "builtWith", type: "text", hint: "prefix before the stack, e.g. 'Built with'" },
+      { name: "stack", type: "list", hint: "3-6 technologies, e.g. Next.js, Node.js, MongoDB" },
     ],
   },
 } as const satisfies Record<string, EntitySpec>;

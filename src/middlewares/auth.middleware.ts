@@ -99,8 +99,11 @@ function shapeFromRecord(base: AuthUser, record: any): AuthUser {
     .filter(Boolean);
 
   const email = (record?.email || base.email || "").toLowerCase();
-  const isAdmin = adminEmails.includes(email);
-  const role: string = isAdmin ? "admin" : record?.role || base.role || "user";
+  const allowlisted = adminEmails.includes(email);
+  // A signup can type any address, so the allowlist only elevates an account
+  // once that address is verified. Anything else stays a plain user.
+  const isAdmin = allowlisted && record?.emailVerified === true;
+  const role: string = isAdmin ? "admin" : allowlisted ? "user" : record?.role || base.role || "user";
 
   return {
     ...base,
