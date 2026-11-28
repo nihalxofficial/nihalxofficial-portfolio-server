@@ -140,12 +140,10 @@ cp .env.example .env
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `PORT` | yes | 5000 locally, 5000 in Docker |
-| `FRONTEND_URL` | yes | allowed CORS origin(s), comma separated |
+| `FRONTEND_URL` | yes | public site origin: CORS allow-list, JWT issuer and JWKS host (comma separated for extra origins) |
 | `MONGODB_URI` | yes | Atlas connection string |
-| `MONGODB_DATABASE` | yes | database name (`portfolio`) |
-| `ADMIN_UIDS` | yes | Firebase UIDs allowed into the dashboard |
-| `FIREBASE_PROJECT_ID` / `FIREBASE_CLIENT_EMAIL` / `FIREBASE_PRIVATE_KEY` | yes | service account for token verification |
-| `GOOGLE_APPLICATION_CREDENTIALS` | no | alternative to the three fields above |
+| `MONGODB_DATABASE` | yes | database name (`nihalxofficial`), same as the web app |
+| `ADMIN_EMAILS` | yes | comma-separated allowlist used when promoting verified accounts |
 | `GEMINI_API_KEY` | no | visitor chat + dashboard form fill |
 | `GEMINI_MODEL` / `GEMINI_FALLBACK_MODELS` | no | model chain when one is overloaded |
 | `SMTP_*`, `CONTACT_RECEIVER_EMAIL` | no | notifications; without SMTP messages are still stored |

@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { ApiError } from "../utils/apiError";
 import { env } from "../config/env";
+import { isAdminRole, normalizeRole } from "../utils/roles";
 import { createRemoteJWKSet, jwtVerify } from "jose-cjs";
 
 export type AuthUser = {
@@ -20,15 +21,15 @@ declare global {
   }
 }
 
-const clientUrl =
-  process.env.CLIENT_URL ||
-  process.env.NEXT_PUBLIC_CLIENT_URL ||
-  env.FRONTEND_URL ||
-  "http://localhost:3000";
+/**
+ * Single source of truth for the public site origin: the API's FRONTEND_URL.
+ * It is the JWT issuer, the JWKS host, and the CORS origin — they must agree
+ * with the web app's NEXT_PUBLIC_SITE_URL.
+ */
+const clientUrl = env.FRONTEND_URL || "http://localhost:3000";
 
 /**
- * The public site origin is the JWT issuer and, from a browser, the JWKS host.
- * Inside a container network the API may not be able to resolve that public
+ * Inside a container network the API may not be able to resolve the public
  * origin, so AUTH_JWKS_URL can point at the web service directly while the
  * issuer check keeps using the public URL.
  */
@@ -72,6 +73,13 @@ async function userFromSession(token: string): Promise<AuthUser | null> {
   const session = await db.collection("session").findOne({ token });
   if (!session) return null;
 
+  // A stored session token is honoured only while the session is unexpired.
+  const expiresAt =
+    session.expiresAt instanceof Date ? session.expiresAt : new Date(session.expiresAt);
+  if (!expiresAt || Number.isNaN(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
+    return null;
+  }
+
   const rawUserId = session.userId;
   const objectId = mongoose.Types.ObjectId.isValid(String(rawUserId))
     ? new mongoose.Types.ObjectId(String(rawUserId))
@@ -88,26 +96,17 @@ async function userFromSession(token: string): Promise<AuthUser | null> {
   );
 }
 
+/**
+ * The dashboard gate is the account's stored role. `role` is never user-writable
+ * (Better Auth `input: false`), so the database is the source of truth: an
+ * account whose stored role is admin gets admin API access regardless of the
+ * email-verification flag.
+ */
 function shapeFromRecord(base: AuthUser, record: any): AuthUser {
-  const adminEmails = (
-    process.env.ADMIN_EMAILS ||
-    process.env.ADMIN_EMAIL ||
-    "mdnihaluddinbijoy@gmail.com"
-  )
-    .split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-
-  const email = (record?.email || base.email || "").toLowerCase();
-  const allowlisted = adminEmails.includes(email);
-  // A signup can type any address, so the allowlist only elevates an account
-  // once that address is verified. Anything else stays a plain user.
-  const isAdmin = allowlisted && record?.emailVerified === true;
-  const role: string = isAdmin ? "admin" : allowlisted ? "user" : record?.role || base.role || "user";
-
+  const stored = normalizeRole(record?.role) || normalizeRole(base.role);
   return {
     ...base,
-    role,
+    role: isAdminRole(stored) ? stored : "user",
   };
 }
 

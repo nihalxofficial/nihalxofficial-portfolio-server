@@ -18,12 +18,13 @@ const blankToUndefined = (value: unknown) =>
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
   PORT: z.coerce.number().int().positive().default(5000),
+  // Single public origin: CORS allow-list, JWT issuer and JWKS host.
   FRONTEND_URL: z.string().default("http://localhost:3000"),
-  CLIENT_URL: z.string().default("http://localhost:3000"),
 
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
   // Overrides the database name inside the URI (the URI often omits it).
-  MONGODB_DATABASE: z.string().default("portfolio"),
+  // Must match the web app's MONGODB_DATABASE.
+  MONGODB_DATABASE: z.string().default("nihalxofficial"),
 
   ADMIN_EMAILS: z.string().default("mdnihaluddinbijoy@gmail.com"),
 
