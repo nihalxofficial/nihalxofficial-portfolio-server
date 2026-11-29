@@ -27,6 +27,7 @@ import { skillsRouter } from "./modules/skills/skills.route";
 import { statisticsRouter } from "./modules/statistics/statistics.route";
 import { testimonialsRouter } from "./modules/testimonials/testimonials.route";
 import { contentRouter } from "./modules/content/content.route";
+import { isoInOffset, offsetLabel } from "./utils/time";
 
 export function createApp() {
   const app = express();
@@ -65,7 +66,9 @@ export function createApp() {
       assistant: env.GEMINI_API_KEY ? "configured" : "missing",
       email: env.smtpConfigured ? "configured" : "missing",
       media: env.IMGBB_API_KEY ? "configured" : "missing",
-      timestamp: new Date().toISOString(),
+      // Reported in the owner's zone (UTC+6) with an explicit offset.
+      timestamp: isoInOffset(),
+      timezone: offsetLabel(),
     });
   };
 

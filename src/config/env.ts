@@ -20,6 +20,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(5000),
   // Single public origin: CORS allow-list, JWT issuer and JWKS host.
   FRONTEND_URL: z.string().default("http://localhost:3000"),
+  // Offset used for human-facing timestamps (owner is UTC+6, Asia/Dhaka).
+  TIMEZONE_OFFSET_HOURS: z.coerce.number().min(-12).max(14).default(6),
 
   MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
   // Overrides the database name inside the URI (the URI often omits it).
