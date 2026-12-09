@@ -222,6 +222,119 @@ const projects = [
     thumbnailUrl: showcase("BookVibe"),
     order: 9,
   },
+  {
+    title: "HomeCrew",
+    slug: "homecrew-home-services-platform",
+    category: "Home Services",
+    shortDescription:
+      "AI-powered home services marketplace where customers book verified pros and professionals generate listings with AI.",
+    description:
+      "HomeCrew is a full-stack home services booking platform connecting customers with verified, background-checked professionals for cleaning, repairs, pest control, painting, tutoring and installation. The Next.js client delivers category-first discovery with live service counts, search and price/rating/availability comparison, a dedicated For Pros onboarding path, reviews, testimonials, a blog and an FAQ support hub. Two server-side AI integrations set it apart: a Gemini-powered conversational advisor that diagnoses a customer's problem across multiple turns, and a Groq-powered generator that turns a rough one-line idea into a complete structured service listing. A third Groq endpoint matches problem descriptions to the platform's real categories. All AI calls run through the Express API so provider keys never reach the browser, and every backend feature follows a Route to Controller to Service to Repository to Model layered architecture.",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "HeroUI",
+      "Tailwind CSS",
+      "Better Auth",
+      "Express.js",
+      "Node.js",
+      "MongoDB",
+      "Mongoose",
+      "Google Gemini",
+      "Groq",
+      "JWT",
+      "Vercel",
+    ],
+    features: [
+      "Gemini-powered conversational AI advisor for diagnosing home problems",
+      "Groq-powered AI service listing generator for professionals",
+      "AI service matcher that classifies problems against real categories",
+      "Category-based browsing with live per-category service counts",
+      "Search and compare pros by price, rating and real-time availability",
+      "Dedicated For Pros onboarding and listing flow",
+      "Verified, background-checked pros with a satisfaction guarantee",
+      "Reviews, testimonials, blog content hub and FAQ support center",
+      "Newsletter subscription and a dual-sided marketplace experience",
+    ],
+    challenges:
+      "Keeping two AI providers server-side behind a typed Express API, handling stateless multi-turn chat history for Gemini, generating structured JSON listings that stay consistent with existing MongoDB categories, and matching free-form customer problems to the platform's real service taxonomy without exposing provider keys to the client.",
+    improvements:
+      "Real-time booking availability, in-app payments and escrow, professional dashboards, customer-pro messaging, geolocation-based search, review moderation and admin analytics.",
+    liveUrl: "https://homecrew-rosy.vercel.app",
+    sourceUrl: "https://github.com/nihalxofficial/HomeCrew-Home-Services-Platform",
+    thumbnailUrl: showcase("HomeCrew"),
+    screenshots: [
+      "/project-images/showcase/HomeCrew-home.png",
+      "/project-images/showcase/HomeCrew-services.png",
+      "/project-images/showcase/HomeCrew-advisor.png",
+    ],
+    seo: {
+      title: "HomeCrew — Home Services Booking Platform",
+      description:
+        "AI-powered home services marketplace built with Next.js, Better Auth, Express, MongoDB, Google Gemini and Groq.",
+    },
+    isFeatured: true,
+    order: 10,
+  },
+  {
+    title: "Stash",
+    slug: "stash-online-gaming-site",
+    category: "Full-Stack System",
+    shortDescription:
+      "Full-stack game discovery and download platform with better-auth Google login, cross-service JWT verification, an admin upload dashboard and Cloudinary-backed file delivery.",
+    description:
+      "Stash is a full-stack game discovery and downloading platform built as two independently deployable services: a Next.js 16 App Router client and a standalone Express + MongoDB REST API. The client owns browsing and searching games, email/password and Google authentication through better-auth, a protected admin dashboard for deploying new game listings, and the download flow itself. Authentication is issued client-side by better-auth's JWT plugin and every protected backend request is independently verified by the Express API against the client's live JWKS endpoint, so the two services never share a session store. Game installer files are buffered in memory by multer and streamed directly to Cloudinary instead of touching the serverless filesystem, while downloads redirect straight to the Cloudinary URL. Backend features such as games, users, reviews and download history follow the same Model to Repository to Service to Controller to Routes layered pipeline.",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "HeroUI",
+      "Tailwind CSS",
+      "Better Auth",
+      "Google OAuth",
+      "Framer Motion",
+      "Embla Carousel",
+      "Recharts",
+      "Express.js",
+      "Node.js",
+      "MongoDB Atlas",
+      "Mongoose",
+      "Cloudinary",
+      "Multer",
+      "JWT / JWKS",
+    ],
+    features: [
+      "Email/password and one-click Google login via better-auth",
+      "Cross-service JWT issuance with JWKS-based zero-trust verification",
+      "Admin dashboard for uploading game metadata, thumbnails, gallery images and installer files",
+      "Popup-blocker-resilient download flow that opens the tab synchronously before the async auth check",
+      "Server Actions API layer that keeps bearer tokens out of the browser network tab",
+      "Backend-driven search and filtering by title, genre and platform",
+      "Cloudinary-backed file delivery with multer in-memory uploads for serverless safety",
+      "Atomic download counters and per-user download history tracking",
+      "Layered Model to Repository to Service to Controller architecture across every backend module",
+      "Animated cyberpunk UI with Framer Motion, Embla Carousel and marquee tickers",
+    ],
+    challenges:
+      "Building cross-service authentication where the Next.js frontend issues JWTs and a separate Express API verifies them against a live JWKS endpoint, handling serverless-safe file uploads without local disk, keeping the download flow reliable against real popup blockers and network latency, and enforcing one consistent layered architecture across every backend module without duplicating query logic.",
+    improvements:
+      "Adding a wishlist and favourites UI, switching to signed short-lived download links instead of query-string tokens, building a comment system on game pages, adding a user profile with download history, enforcing role and ownership checks on update/delete routes, and rate limiting the write endpoints.",
+    liveUrl: "https://stash-pied-chi.vercel.app",
+    sourceUrl: "https://github.com/nihalxofficial/Stash-Online-Gaming-Site",
+    thumbnailUrl: showcase("Stash"),
+    screenshots: [
+      "/project-images/showcase/Stash-home.png",
+      "/project-images/showcase/Stash-browse.png",
+      "/project-images/showcase/Stash-details.png",
+    ],
+    seo: {
+      title: "Stash — Online Gaming Site | Full-Stack Game Platform",
+      description:
+        "Full-stack game discovery and downloading platform built with Next.js 16, better-auth, Express, MongoDB Atlas and Cloudinary.",
+    },
+    isFeatured: true,
+    order: 11,
+  },
 ];
 
 const skills: Array<{
