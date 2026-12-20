@@ -18,6 +18,8 @@ const projectSchema = new Schema(
 
     liveUrl: { type: String, default: "" },
     sourceUrl: { type: String, default: "" },
+    documentationUrl: { type: String, default: "" },
+    videoUrl: { type: String, default: "" },
 
     isFeatured: { type: Boolean, default: false, index: true },
     isPublished: { type: Boolean, default: true, index: true },
