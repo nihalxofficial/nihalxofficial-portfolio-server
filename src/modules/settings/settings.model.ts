@@ -30,7 +30,7 @@ const siteSettingsSchema = new Schema(
       accentId: { type: String, default: "" },
       backgroundEffect: {
         type: String,
-        enum: ["dna", "rain", "none", ""],
+        enum: ["mesh", "dna", "rain", "none", ""],
         default: "",
       },
       palette: {
