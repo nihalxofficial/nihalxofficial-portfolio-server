@@ -56,9 +56,9 @@ const ENTITY_SPECS = {
         required: true,
       },
       {
-        name: "category",
-        type: "text",
-        hint: "one of the categories shown in the form, e.g. 'Web Application'",
+        name: "categories",
+        type: "list",
+        hint: "2-3 of: E-Commerce, Marketplace, Platform, Dashboard, AI, Content (Client Project only for client-ready work)",
       },
       { name: "techStack", type: "list", hint: "3-6 technologies actually used" },
       { name: "features", type: "list", hint: "3-6 concrete capabilities, no fluff" },

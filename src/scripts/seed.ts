@@ -32,6 +32,7 @@ const projects = [
     title: "Sparq",
     slug: "sparq-electronics-store",
     category: "E-Commerce",
+    categories: ["E-Commerce", "Marketplace", "Dashboard"],
     shortDescription:
       "Multi-vendor electronics marketplace with one-checkout order splitting, loyalty points, rider delivery, vendor plans, CMS branding and five role-based dashboards.",
     description:
@@ -77,7 +78,8 @@ const projects = [
   {
     title: "RentEase",
     slug: "rentease-property-rental",
-    category: "Property Rental",
+    category: "Marketplace",
+    categories: ["Marketplace", "Platform", "Dashboard"],
     shortDescription:
       "Stripe-powered property rental platform with tenant, owner and admin roles.",
     description:
@@ -104,7 +106,8 @@ const projects = [
   {
     title: "HireLoop",
     slug: "hireloop-job-marketplace",
-    category: "Job Portal",
+    category: "Marketplace",
+    categories: ["Marketplace", "Platform", "Dashboard"],
     shortDescription: "Job marketplace connecting seekers, recruiters and administrators.",
     description:
       "A production-ready full-stack job portal connecting job seekers, recruiters and administrators through role-based dashboards, smart job search, company management, subscription billing and complete recruitment workflows.",
@@ -130,7 +133,8 @@ const projects = [
   {
     title: "PetNest",
     slug: "petnest-pet-adoption-platform",
-    category: "Pet Adoption",
+    category: "Marketplace",
+    categories: ["Marketplace", "Platform"],
     shortDescription: "Pet adoption portal connecting shelters and owners with adopters.",
     description:
       "PetNest connects animal lovers with shelters and individual pet owners. Visitors browse available pets, view detailed profiles and submit adoption requests, while owners manage listings and incoming requests.",
@@ -156,7 +160,8 @@ const projects = [
   {
     title: "Mentora",
     slug: "mentora-lms-platform",
-    category: "Learning Platform",
+    category: "Platform",
+    categories: ["Platform", "Dashboard"],
     shortDescription: "Learning management system with student and instructor dashboards.",
     description:
       "A full-stack Learning Management System where students browse, enroll in and track courses while instructors create and manage educational content through a modern dashboard.",
@@ -177,6 +182,7 @@ const projects = [
     title: "SunCart",
     slug: "suncart-summer-essentials-store",
     category: "E-Commerce",
+    categories: ["E-Commerce", "Platform"],
     shortDescription: "Summer-focused e-commerce store with flash sales and social login.",
     description:
       "A modern summer-focused e-commerce platform featuring curated categories, flash sales, brand collections, authentication, advanced filtering and a smooth responsive shopping experience.",
@@ -195,7 +201,8 @@ const projects = [
   {
     title: "PixGen",
     slug: "pixgen-ai-image-gallery",
-    category: "AI Gallery",
+    category: "AI",
+    categories: ["AI", "Platform"],
     shortDescription: "AI image gallery with dynamic categories and social authentication.",
     description:
       "A full-stack AI image gallery where users explore, filter and view high-quality AI-generated artwork with secure authentication and a responsive UI.",
@@ -214,7 +221,8 @@ const projects = [
   {
     title: "Dragon News",
     slug: "dragon-news-portal",
-    category: "News Portal",
+    category: "Content",
+    categories: ["Content", "Platform"],
     shortDescription: "News portal with category browsing and a live breaking-news ticker.",
     description:
       "A news portal delivering timely news with category browsing, social authentication, a live breaking news ticker and a responsive modern UI.",
@@ -233,7 +241,8 @@ const projects = [
   {
     title: "App Store",
     slug: "app-store-downloading-platform",
-    category: "App Directory",
+    category: "Platform",
+    categories: ["Platform", "Marketplace"],
     shortDescription: "App directory with real-time search and install management.",
     description:
       "A responsive app store where users browse apps by category, search in real time, install or uninstall apps and manage a personal installed-apps list.",
@@ -252,7 +261,8 @@ const projects = [
   {
     title: "BookVibe",
     slug: "bookvibe-book-listing-tracking",
-    category: "Reading Tracker",
+    category: "Platform",
+    categories: ["Platform", "Dashboard"],
     shortDescription: "Book listing and reading tracker with interactive statistics.",
     description:
       "A book listing and tracking application where users explore books, manage reading lists and visualise reading statistics through interactive charts.",
@@ -271,7 +281,8 @@ const projects = [
   {
     title: "HomeCrew",
     slug: "homecrew-home-services-platform",
-    category: "Home Services",
+    category: "Marketplace",
+    categories: ["Marketplace", "AI", "Platform"],
     shortDescription:
       "AI-powered home services marketplace where customers book verified pros and professionals generate listings with AI.",
     description:
@@ -315,7 +326,8 @@ const projects = [
   {
     title: "Stash",
     slug: "stash-online-gaming-site",
-    category: "Full-Stack System",
+    category: "Platform",
+    categories: ["Platform", "Dashboard", "Marketplace"],
     shortDescription:
       "Full-stack game discovery and download platform with better-auth Google login, cross-service JWT verification, an admin upload dashboard and Cloudinary-backed file delivery.",
     description:

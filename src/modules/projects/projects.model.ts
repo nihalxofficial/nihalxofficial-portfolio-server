@@ -1,4 +1,5 @@
 import { Schema, model, type InferSchemaType } from "mongoose";
+import { MAIN_CATEGORIES } from "./categories";
 
 const projectSchema = new Schema(
   {
@@ -10,7 +11,16 @@ const projectSchema = new Schema(
     thumbnailUrl: { type: String, default: "" },
     screenshots: { type: [String], default: [] },
 
-    category: { type: String, default: "Full-Stack", index: true },
+    // Legacy single category, kept in sync as categories[0].
+    category: { type: String, default: "Platform", index: true },
+    categories: {
+      type: [{ type: String, enum: [...MAIN_CATEGORIES] }],
+      default: [],
+      validate: {
+        validator: (v: string[]) => v.length <= 3,
+        message: "Pick at most 3 categories",
+      },
+    },
     techStack: { type: [String], default: [] },
     features: { type: [String], default: [] },
     challenges: { type: String, default: "" },

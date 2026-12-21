@@ -6,6 +6,7 @@ import { ExperienceModel } from "../experience/experience.model";
 import { HeroModel } from "../hero/hero.model";
 import { NavigationModel } from "../navigation/navigation.model";
 import { ProjectModel } from "../projects/projects.model";
+import { withCategories } from "../projects/categories";
 import { SectionModel } from "../sections/sections.model";
 import { ServiceModel } from "../services/services.model";
 import { SiteSettingsModel } from "../settings/settings.model";
@@ -31,7 +32,7 @@ export async function getPortfolioContent() {
     statistics,
     skills,
     services,
-    projects,
+    projects: projects.map((p) => withCategories(p)),
     experience,
     education,
     certifications,
@@ -92,10 +93,11 @@ export async function getPortfolioContent() {
 }
 
 export async function getFeaturedProjects(limit = 4) {
-  return ProjectModel.find({ isPublished: true, isFeatured: true })
+  const projects = await ProjectModel.find({ isPublished: true, isFeatured: true })
     .sort({ order: 1, createdAt: -1 })
     .limit(limit)
     .lean();
+  return projects.map((p) => withCategories(p));
 }
 
 /** Detail page for one project plus a short "keep reading" list. */
@@ -108,7 +110,7 @@ export async function getProjectBySlug(slug: string) {
     .limit(3)
     .lean();
 
-  return { project, related };
+  return { project: withCategories(project), related: related.map((p) => withCategories(p)) };
 }
 
 export async function getPostBySlug(slug: string) {

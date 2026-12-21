@@ -1,5 +1,6 @@
 import type { Request } from "express";
 import { ProjectModel } from "../projects/projects.model";
+import { resolveCategories } from "../projects/categories";
 import { VisitModel } from "./analytics.model";
 import { resolveGeo } from "../../utils/geo";
 import { parseUserAgent } from "../../utils/userAgent";
@@ -381,7 +382,7 @@ export async function getProjectAnalytics(days: number): Promise<ProjectAnalytic
   };
 
   const [allProjects, homeViews, viewRows, clickRows, leaveRows, timelineRows] = await Promise.all([
-    ProjectModel.find({}).sort({ order: 1, createdAt: -1 }).select("title slug thumbnailUrl category isFeatured order").lean(),
+    ProjectModel.find({}).sort({ order: 1, createdAt: -1 }).select("title slug thumbnailUrl category categories isFeatured order").lean(),
     VisitModel.countDocuments({ ...baseMatch, kind: "view", path: "/" }),
     // Group views by project
     VisitModel.aggregate([
@@ -535,7 +536,7 @@ export async function getProjectAnalytics(days: number): Promise<ProjectAnalytic
       slug: p.slug,
       title: p.title,
       thumbnailUrl: p.thumbnailUrl || "",
-      category: p.category || "Full-Stack",
+      category: resolveCategories(p).join(" · ") || "Platform",
       views: v.views,
       uniqueVisitors: v.uniqueVisitors,
       clicks,

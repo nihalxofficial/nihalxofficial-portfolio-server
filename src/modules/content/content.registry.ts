@@ -8,6 +8,7 @@ import { ExperienceModel } from "../experience/experience.model";
 import { HeroModel } from "../hero/hero.model";
 import { NavigationModel } from "../navigation/navigation.model";
 import { ProjectModel } from "../projects/projects.model";
+import { MAIN_CATEGORIES } from "../projects/categories";
 import { SectionModel } from "../sections/sections.model";
 import { ServiceModel } from "../services/services.model";
 import { SiteSettingsModel } from "../settings/settings.model";
@@ -35,6 +36,7 @@ export type FieldKind =
   | "boolean"
   | "number"
   | "enum"
+  | "categories"
   | "date"
   | "object"
   | "objectList";
@@ -94,7 +96,7 @@ const ENTITIES: EntityDef[] = [
     model: ProjectModel,
     titleField: "title",
     sort: { order: 1, createdAt: -1 },
-    search: ["title", "slug", "category"],
+    search: ["title", "slug", "category", "categories"],
     fields: [
       { name: "title", kind: "string", required: true, max: 160 },
       { name: "slug", kind: "slug", required: true },
@@ -102,7 +104,7 @@ const ENTITIES: EntityDef[] = [
       { name: "description", kind: "text" },
       { name: "thumbnailUrl", kind: "asset" },
       { name: "screenshots", kind: "assetList" },
-      { name: "category", kind: "string", max: 60 },
+      { name: "categories", kind: "categories", options: MAIN_CATEGORIES },
       { name: "techStack", kind: "list" },
       { name: "features", kind: "list" },
       { name: "challenges", kind: "text" },
@@ -548,6 +550,10 @@ function buildFieldSchema(field: FieldDef): z.ZodTypeAny {
             .refine(isAssetPath, "Use a local asset path (/project-images/...) or an http(s) URL"),
         )
         .max(40);
+    case "categories":
+      return z
+        .array(z.enum(MAIN_CATEGORIES as unknown as [string, ...string[]]))
+        .max(3, "Pick at most 3 categories");
     case "list":
       return z.array(z.string().trim().max(800)).max(40);
     case "boolean":

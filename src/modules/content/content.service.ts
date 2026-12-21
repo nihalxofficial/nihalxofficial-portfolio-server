@@ -10,6 +10,7 @@ import { SectionModel } from "../sections/sections.model";
 import { ApiError } from "../../utils/apiError";
 import { parsePagination } from "../../utils/sendResponse";
 import { type EntityDef, pickFields } from "./content.registry";
+import { cleanCategories, isMainCategory, withCategories } from "../projects/categories";
 
 export interface ListContentOptions {
   page?: unknown;
@@ -69,6 +70,16 @@ function normalise(entity: EntityDef, data: Record<string, unknown>) {
     data.slug = data.slug.toLowerCase();
   }
 
+  if (entity.key === "projects") {
+    const categories = cleanCategories(data.categories);
+    if (categories.length > 0) {
+      data.categories = categories;
+      data.category = categories[0];
+    } else if (isMainCategory(data.category)) {
+      data.categories = [data.category];
+    }
+  }
+
   if (entity.key === "posts") {
     const published = data.isPublished === true;
     if (published && data.publishedAt === undefined) data.publishedAt = new Date();
@@ -105,7 +116,9 @@ export async function listContent(
   ]);
 
   return {
-    items: items as Record<string, unknown>[],
+    items: (entity.key === "projects"
+      ? items.map((item) => withCategories(item as Record<string, unknown>))
+      : items) as Record<string, unknown>[],
     meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
   };
 }
@@ -120,7 +133,7 @@ export async function getContent(entity: EntityDef, id: string) {
   assertObjectId(id);
   const doc = await entity.model.findById(id).lean();
   if (!doc) throw ApiError.notFound(`${entity.label} record not found`);
-  return doc as Record<string, unknown>;
+  return (entity.key === "projects" ? withCategories(doc) : doc) as Record<string, unknown>;
 }
 
 export async function updateSingleton(entity: EntityDef, payload: Record<string, unknown>) {
