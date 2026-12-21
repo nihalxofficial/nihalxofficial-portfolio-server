@@ -86,7 +86,7 @@ export async function listContent(
 
   const categoryNames = await getCategoryNames();
   return {
-    items: items.map((i) => withCategories(i as Record<string, unknown>, categoryNames)),
+    items: items.map((i: Record<string, unknown>) => withCategories(i, categoryNames)),
     meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
   };
 }
@@ -98,7 +98,7 @@ export async function getContent(model: any, id: string) {
   return withCategories(doc as Record<string, unknown>, await getCategoryNames());
 }
 
-async async function normaliseCategories(payload: Record<string, unknown>) {
+async function normaliseCategories(payload: Record<string, unknown>) {
   const picked =
     payload.categories !== undefined
       ? payload.categories

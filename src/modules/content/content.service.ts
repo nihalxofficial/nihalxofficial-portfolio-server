@@ -165,7 +165,10 @@ export async function createContent(entity: EntityDef, payload: Record<string, u
 
   try {
     const created = await entity.model.create(data);
-    return created.toObject() as Record<string, unknown>;
+    const record = created.toObject() as Record<string, unknown>;
+    return entity.key === "projects"
+      ? withCategories(record, await getCategoryNames())
+      : record;
   } catch (error) {
     duplicateError(error);
   }
@@ -187,7 +190,9 @@ export async function updateContent(
       .findByIdAndUpdate(id, { $set: data }, { new: true, runValidators: true })
       .lean();
     if (!doc) throw ApiError.notFound(`${entity.label} record not found`);
-    return doc as Record<string, unknown>;
+    return (entity.key === "projects"
+      ? withCategories(doc, await getCategoryNames())
+      : doc) as Record<string, unknown>;
   } catch (error) {
     if (error instanceof ApiError) throw error;
     duplicateError(error);
