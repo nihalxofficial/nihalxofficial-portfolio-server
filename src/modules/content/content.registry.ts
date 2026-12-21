@@ -29,6 +29,8 @@ export type FieldKind =
   | "text"
   | "slug"
   | "url"
+  | "asset"
+  | "assetList"
   | "list"
   | "boolean"
   | "number"
@@ -98,8 +100,8 @@ const ENTITIES: EntityDef[] = [
       { name: "slug", kind: "slug", required: true },
       { name: "shortDescription", kind: "string", required: true, max: 300 },
       { name: "description", kind: "text" },
-      { name: "thumbnailUrl", kind: "url" },
-      { name: "screenshots", kind: "list" },
+      { name: "thumbnailUrl", kind: "asset" },
+      { name: "screenshots", kind: "assetList" },
       { name: "category", kind: "string", max: 60 },
       { name: "techStack", kind: "list" },
       { name: "features", kind: "list" },
@@ -127,7 +129,7 @@ const ENTITIES: EntityDef[] = [
       { name: "slug", kind: "slug", required: true },
       { name: "excerpt", kind: "text" },
       { name: "content", kind: "text" },
-      { name: "coverImageUrl", kind: "url" },
+      { name: "coverImageUrl", kind: "asset" },
       { name: "tags", kind: "list" },
       { name: "category", kind: "string", max: 60 },
       { name: "readingTime", kind: "string", max: 40 },
@@ -243,7 +245,7 @@ const ENTITIES: EntityDef[] = [
       { name: "role", kind: "string", max: 160 },
       { name: "message", kind: "text", required: true },
       { name: "rating", kind: "number" },
-      { name: "avatarUrl", kind: "url" },
+      { name: "avatarUrl", kind: "asset" },
       ...ordered,
     ],
   },
@@ -331,7 +333,7 @@ const ENTITIES: EntityDef[] = [
           { name: "lines", kind: "list" },
         ],
       },
-      { name: "portraitUrl", kind: "url" },
+      { name: "portraitUrl", kind: "asset" },
       { name: "tagline", kind: "string", max: 80 },
       ...ordered,
     ],
@@ -348,7 +350,7 @@ const ENTITIES: EntityDef[] = [
       { name: "label", kind: "string", max: 80 },
       { name: "heading", kind: "string", max: 160 },
       { name: "paragraphs", kind: "list" },
-      { name: "portraitUrl", kind: "url" },
+      { name: "portraitUrl", kind: "asset" },
       {
         name: "codeCard",
         kind: "object",
@@ -388,16 +390,16 @@ const ENTITIES: EntityDef[] = [
       { name: "metaTitle", kind: "string", max: 120 },
       { name: "metaDescription", kind: "text" },
       { name: "keywords", kind: "list" },
-      { name: "ogImageUrl", kind: "url" },
+      { name: "ogImageUrl", kind: "asset" },
       {
         name: "branding",
         kind: "object",
         children: [
-          { name: "navLogoLight", kind: "url" },
-          { name: "navLogoDark", kind: "url" },
-          { name: "footerLogoLight", kind: "url" },
-          { name: "footerLogoDark", kind: "url" },
-          { name: "faviconUrl", kind: "url" },
+          { name: "navLogoLight", kind: "asset" },
+          { name: "navLogoDark", kind: "asset" },
+          { name: "footerLogoLight", kind: "asset" },
+          { name: "footerLogoDark", kind: "asset" },
+          { name: "faviconUrl", kind: "asset" },
           { name: "logoAlt", kind: "string", max: 120 },
           { name: "mark", kind: "string", max: 4 },
           { name: "wordmark", kind: "string", max: 40 },
@@ -493,6 +495,29 @@ export function getEntity(key: string): EntityDef | undefined {
 
 // ─── Validation ──────────────────────────────────────────────────────────────
 
+/** Absolute http(s) URL only — blocks javascript:, data: and friends. */
+function isHttpUrl(value: string): boolean {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Local asset path (e.g. /project-images/showcase/Sparq.png, stays valid if
+ * the domain/subdomain changes) or an absolute http(s) URL.
+ */
+function isAssetPath(value: string): boolean {
+  if (!value) return true;
+  if (value.startsWith("/") && !value.startsWith("//")) {
+    return !/[\s<>"]/.test(value);
+  }
+  return isHttpUrl(value);
+}
+
 function buildFieldSchema(field: FieldDef): z.ZodTypeAny {
   switch (field.kind) {
     case "slug":
@@ -502,7 +527,27 @@ function buildFieldSchema(field: FieldDef): z.ZodTypeAny {
         .max(120)
         .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and dashes");
     case "url":
-      return z.string().trim().max(800);
+      return z
+        .string()
+        .trim()
+        .max(800)
+        .refine(isHttpUrl, "Use a valid http(s) URL");
+    case "asset":
+      return z
+        .string()
+        .trim()
+        .max(800)
+        .refine(isAssetPath, "Use a local asset path (/project-images/...) or an http(s) URL");
+    case "assetList":
+      return z
+        .array(
+          z
+            .string()
+            .trim()
+            .max(800)
+            .refine(isAssetPath, "Use a local asset path (/project-images/...) or an http(s) URL"),
+        )
+        .max(40);
     case "list":
       return z.array(z.string().trim().max(800)).max(40);
     case "boolean":
