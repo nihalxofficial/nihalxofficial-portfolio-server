@@ -28,8 +28,6 @@ const envSchema = z.object({
   // Must match the web app's MONGODB_DATABASE.
   MONGODB_DATABASE: z.string().default("nihalxofficial"),
 
-  ADMIN_EMAILS: z.string().default("mdnihaluddinbijoy@gmail.com"),
-
   GEMINI_API_KEY: z.string().optional(),
   GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
   // Tried in order when the primary model is overloaded (comma separated).
@@ -83,9 +81,6 @@ const raw = parsed.data;
 export const env = {
   ...raw,
   isProduction: raw.NODE_ENV === "production",
-  adminEmails: raw.ADMIN_EMAILS.split(",")
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean),
   corsOrigins: raw.FRONTEND_URL.split(",")
     .map((origin) => origin.trim())
     .concat(["http://localhost:3000", "http://127.0.0.1:3000"])
