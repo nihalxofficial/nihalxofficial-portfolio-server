@@ -7,6 +7,7 @@ import { HeroModel } from "../hero/hero.model";
 import { NavigationModel } from "../navigation/navigation.model";
 import { ProjectModel } from "../projects/projects.model";
 import { withCategories } from "../projects/categories";
+import { listCategories } from "../categories/categories.service";
 import { SectionModel } from "../sections/sections.model";
 import { ServiceModel } from "../services/services.model";
 import { SiteSettingsModel } from "../settings/settings.model";
@@ -32,7 +33,7 @@ export async function getPortfolioContent() {
     statistics,
     skills,
     services,
-    projects: projects.map((p) => withCategories(p)),
+    projectDocs,
     experience,
     education,
     certifications,
@@ -74,6 +75,10 @@ export async function getPortfolioContent() {
     });
   }
 
+  const categories = await listCategories();
+  const categoryNames = categories.map((c) => c.name);
+  const projects = projectDocs.map((p) => withCategories(p, categoryNames));
+
   return {
     hero,
     about,
@@ -81,6 +86,7 @@ export async function getPortfolioContent() {
     skills: skillsByCategory,
     services,
     projects,
+    categories,
     experience,
     education,
     certifications,
@@ -93,11 +99,15 @@ export async function getPortfolioContent() {
 }
 
 export async function getFeaturedProjects(limit = 4) {
-  const projects = await ProjectModel.find({ isPublished: true, isFeatured: true })
-    .sort({ order: 1, createdAt: -1 })
-    .limit(limit)
-    .lean();
-  return projects.map((p) => withCategories(p));
+  const [projects, categories] = await Promise.all([
+    ProjectModel.find({ isPublished: true, isFeatured: true })
+      .sort({ order: 1, createdAt: -1 })
+      .limit(limit)
+      .lean(),
+    listCategories(),
+  ]);
+  const names = categories.map((c) => c.name);
+  return projects.map((p) => withCategories(p, names));
 }
 
 /** Detail page for one project plus a short "keep reading" list. */
@@ -105,12 +115,20 @@ export async function getProjectBySlug(slug: string) {
   const project = await ProjectModel.findOne({ slug, isPublished: true }).lean();
   if (!project) return null;
 
-  const related = await ProjectModel.find({ isPublished: true, slug: { $ne: slug } })
-    .sort({ order: 1, createdAt: -1 })
-    .limit(3)
-    .lean();
+  const [related, categories] = await Promise.all([
+    ProjectModel.find({ isPublished: true, slug: { $ne: slug } })
+      .sort({ order: 1, createdAt: -1 })
+      .limit(3)
+      .lean(),
+    listCategories(),
+  ]);
+  const names = categories.map((c) => c.name);
 
-  return { project: withCategories(project), related: related.map((p) => withCategories(p)) };
+  return {
+    project: withCategories(project, names),
+    related: related.map((p) => withCategories(p, names)),
+    categories,
+  };
 }
 
 export async function getPostBySlug(slug: string) {

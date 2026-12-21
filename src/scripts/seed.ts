@@ -18,6 +18,8 @@ import { ExperienceModel } from "../modules/experience/experience.model";
 import { HeroModel } from "../modules/hero/hero.model";
 import { NavigationModel } from "../modules/navigation/navigation.model";
 import { ProjectModel } from "../modules/projects/projects.model";
+import { CategoryModel } from "../modules/categories/categories.model";
+import { DEFAULT_CATEGORIES } from "../modules/projects/categories";
 import { SectionModel } from "../modules/sections/sections.model";
 import { ServiceModel } from "../modules/services/services.model";
 import { SiteSettingsModel } from "../modules/settings/settings.model";
@@ -588,6 +590,7 @@ async function seed() {
     SkillModel.deleteMany({}),
     ServiceModel.deleteMany({}),
     ProjectModel.deleteMany({}),
+    CategoryModel.deleteMany({}),
     ExperienceModel.deleteMany({}),
     EducationModel.deleteMany({}),
     CertificationModel.deleteMany({}),
@@ -659,6 +662,7 @@ async function seed() {
 
   await SkillModel.insertMany(skills);
   await ServiceModel.insertMany(services);
+  await CategoryModel.insertMany(DEFAULT_CATEGORIES);
   await ProjectModel.insertMany(projects.map((project) => ({ ...project, isPublished: true })));
 
   await ExperienceModel.insertMany([
@@ -833,6 +837,7 @@ async function seed() {
   const counts = {
     hero: await HeroModel.countDocuments(),
     projects: await ProjectModel.countDocuments(),
+    categories: await CategoryModel.countDocuments(),
     skills: await SkillModel.countDocuments(),
     experience: await ExperienceModel.countDocuments(),
     education: await EducationModel.countDocuments(),

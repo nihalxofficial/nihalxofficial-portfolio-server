@@ -27,6 +27,10 @@ import { skillsRouter } from "./modules/skills/skills.route";
 import { statisticsRouter } from "./modules/statistics/statistics.route";
 import { testimonialsRouter } from "./modules/testimonials/testimonials.route";
 import { contentRouter } from "./modules/content/content.route";
+import {
+  categoriesAdminRouter,
+  categoriesPublicRouter,
+} from "./modules/categories/categories.route";
 import { isoInOffset, offsetLabel } from "./utils/time";
 
 export function createApp() {
@@ -81,6 +85,7 @@ export function createApp() {
   api.get("/health", health);
 
   api.use("/portfolio", portfolioRouter);
+  api.use("/categories", categoriesPublicRouter);
   api.use("/contact", contactPublicRouter);
   api.use("/analytics", analyticsPublicRouter);
   api.use("/ai", aiRouter);
@@ -92,6 +97,7 @@ export function createApp() {
 
   // Feature-based admin routers (Sparq-Server layered architecture)
   api.use("/admin/projects", projectsRouter);
+  api.use("/admin/categories", categoriesAdminRouter);
   api.use("/admin/posts", postsRouter);
   api.use("/admin/hero", heroRouter);
   api.use("/admin/about", aboutRouter);

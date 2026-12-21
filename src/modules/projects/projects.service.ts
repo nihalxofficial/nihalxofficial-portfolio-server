@@ -2,7 +2,11 @@ import { Types } from "mongoose";
 import { ProjectModel } from "./projects.model";
 import { ApiError } from "../../utils/apiError";
 import { parsePagination } from "../../utils/sendResponse";
-import { cleanCategories, isMainCategory, withCategories } from "./categories";
+import { withCategories } from "./categories";
+import {
+  getCategoryNames,
+  validateProjectCategories,
+} from "../categories/categories.service";
 
 export interface ListContentOptions {
   page?: unknown;
@@ -80,8 +84,9 @@ export async function listContent(
     model.countDocuments(filter),
   ]);
 
+  const categoryNames = await getCategoryNames();
   return {
-    items: items.map((i) => withCategories(i as Record<string, unknown>)),
+    items: items.map((i) => withCategories(i as Record<string, unknown>, categoryNames)),
     meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
   };
 }
@@ -90,23 +95,27 @@ export async function getContent(model: any, id: string) {
   assertObjectId(id);
   const doc = await model.findById(id).lean();
   if (!doc) throw ApiError.notFound("Record not found");
-  return withCategories(doc as Record<string, unknown>);
+  return withCategories(doc as Record<string, unknown>, await getCategoryNames());
 }
 
-function normaliseCategories(payload: Record<string, unknown>) {
-  const categories = cleanCategories(payload.categories);
-  if (categories.length > 0) {
+async async function normaliseCategories(payload: Record<string, unknown>) {
+  const picked =
+    payload.categories !== undefined
+      ? payload.categories
+      : typeof payload.category === "string" && payload.category
+        ? [payload.category]
+        : undefined;
+  if (picked !== undefined) {
+    const categories = await validateProjectCategories(picked);
     payload.categories = categories;
-    payload.category = categories[0];
-  } else if (isMainCategory(payload.category)) {
-    payload.categories = [payload.category];
+    payload.category = categories[0] ?? "";
   }
   return payload;
 }
 
 export async function createContent(model: any, payload: Record<string, unknown>) {
-  const created = await model.create(normaliseCategories({ ...payload }));
-  return withCategories(created.toObject() as Record<string, unknown>);
+  const created = await model.create(await normaliseCategories({ ...payload }));
+  return withCategories(created.toObject() as Record<string, unknown>, await getCategoryNames());
 }
 
 export async function updateContent(
@@ -115,14 +124,14 @@ export async function updateContent(
   payload: Record<string, unknown>,
 ) {
   assertObjectId(id);
-  const { _id, ...updateData } = normaliseCategories({ ...payload });
+  const { _id, ...updateData } = await normaliseCategories({ ...payload });
   if (Object.keys(updateData).length === 0) throw ApiError.badRequest("No valid fields to update");
 
   const doc = await model
     .findByIdAndUpdate(id, { $set: updateData }, { new: true, runValidators: true })
     .lean();
   if (!doc) throw ApiError.notFound("Record not found");
-  return withCategories(doc as Record<string, unknown>);
+  return withCategories(doc as Record<string, unknown>, await getCategoryNames());
 }
 
 export async function removeContent(model: any, id: string) {

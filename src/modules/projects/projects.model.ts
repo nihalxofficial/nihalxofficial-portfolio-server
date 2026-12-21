@@ -1,5 +1,4 @@
 import { Schema, model, type InferSchemaType } from "mongoose";
-import { MAIN_CATEGORIES } from "./categories";
 
 const projectSchema = new Schema(
   {
@@ -13,8 +12,10 @@ const projectSchema = new Schema(
 
     // Legacy single category, kept in sync as categories[0].
     category: { type: String, default: "Platform", index: true },
+    // Names from the Category collection (dashboard-managed), max 3.
+    // Validated against the DB in the service layer, not a hardcoded enum.
     categories: {
-      type: [{ type: String, enum: [...MAIN_CATEGORIES] }],
+      type: [{ type: String, trim: true }],
       default: [],
       validate: {
         validator: (v: string[]) => v.length <= 3,

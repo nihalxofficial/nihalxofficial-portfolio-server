@@ -10,7 +10,11 @@ import { SectionModel } from "../sections/sections.model";
 import { ApiError } from "../../utils/apiError";
 import { parsePagination } from "../../utils/sendResponse";
 import { type EntityDef, pickFields } from "./content.registry";
-import { cleanCategories, isMainCategory, withCategories } from "../projects/categories";
+import { withCategories } from "../projects/categories";
+import {
+  getCategoryNames,
+  validateProjectCategories,
+} from "../categories/categories.service";
 
 export interface ListContentOptions {
   page?: unknown;
@@ -65,18 +69,23 @@ function duplicateError(error: unknown): never {
 }
 
 /** Fills the few values that must stay consistent before a write. */
-function normalise(entity: EntityDef, data: Record<string, unknown>) {
+async function normalise(entity: EntityDef, data: Record<string, unknown>) {
   if ("slug" in data && typeof data.slug === "string") {
     data.slug = data.slug.toLowerCase();
   }
 
   if (entity.key === "projects") {
-    const categories = cleanCategories(data.categories);
-    if (categories.length > 0) {
+    // Categories come from the dashboard-managed Category collection.
+    const picked =
+      data.categories !== undefined
+        ? data.categories
+        : typeof data.category === "string" && data.category
+          ? [data.category]
+          : undefined;
+    if (picked !== undefined) {
+      const categories = await validateProjectCategories(picked);
       data.categories = categories;
-      data.category = categories[0];
-    } else if (isMainCategory(data.category)) {
-      data.categories = [data.category];
+      data.category = categories[0] ?? "";
     }
   }
 
@@ -115,9 +124,10 @@ export async function listContent(
     entity.model.countDocuments(filter),
   ]);
 
+  const categoryNames = entity.key === "projects" ? await getCategoryNames() : undefined;
   return {
     items: (entity.key === "projects"
-      ? items.map((item) => withCategories(item as Record<string, unknown>))
+      ? items.map((item) => withCategories(item as Record<string, unknown>, categoryNames))
       : items) as Record<string, unknown>[],
     meta: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
   };
@@ -133,11 +143,13 @@ export async function getContent(entity: EntityDef, id: string) {
   assertObjectId(id);
   const doc = await entity.model.findById(id).lean();
   if (!doc) throw ApiError.notFound(`${entity.label} record not found`);
-  return (entity.key === "projects" ? withCategories(doc) : doc) as Record<string, unknown>;
+  return (entity.key === "projects"
+    ? withCategories(doc, await getCategoryNames())
+    : doc) as Record<string, unknown>;
 }
 
 export async function updateSingleton(entity: EntityDef, payload: Record<string, unknown>) {
-  const data = normalise(entity, pickFields(entity.fields, payload));
+  const data = await normalise(entity, pickFields(entity.fields, payload));
 
   const doc = await entity.model
     .findOneAndUpdate({}, { $set: data }, { new: true, upsert: true, setDefaultsOnInsert: true })
@@ -149,7 +161,7 @@ export async function updateSingleton(entity: EntityDef, payload: Record<string,
 export async function createContent(entity: EntityDef, payload: Record<string, unknown>) {
   if (entity.singleton) return updateSingleton(entity, payload);
 
-  const data = normalise(entity, pickFields(entity.fields, payload));
+  const data = await normalise(entity, pickFields(entity.fields, payload));
 
   try {
     const created = await entity.model.create(data);
@@ -167,7 +179,7 @@ export async function updateContent(
   if (entity.singleton) return updateSingleton(entity, payload);
 
   assertObjectId(id);
-  const data = normalise(entity, pickFields(entity.fields, payload));
+  const data = await normalise(entity, pickFields(entity.fields, payload));
   if (Object.keys(data).length === 0) throw ApiError.badRequest("No valid fields to update");
 
   try {
