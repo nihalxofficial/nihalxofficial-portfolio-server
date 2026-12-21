@@ -30,6 +30,8 @@ const projectSchema = new Schema(
     sourceUrl: { type: String, default: "" },
     documentationUrl: { type: String, default: "" },
     videoUrl: { type: String, default: "" },
+    // Optional app download (APK etc.): http(s) URL or local asset path.
+    downloadUrl: { type: String, default: "" },
 
     isFeatured: { type: Boolean, default: false, index: true },
     isPublished: { type: Boolean, default: true, index: true },

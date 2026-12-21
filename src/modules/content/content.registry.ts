@@ -113,6 +113,7 @@ const ENTITIES: EntityDef[] = [
       { name: "sourceUrl", kind: "url" },
       { name: "documentationUrl", kind: "url" },
       { name: "videoUrl", kind: "url" },
+      { name: "downloadUrl", kind: "asset" },
       { name: "isFeatured", kind: "boolean" },
       { name: "isPublished", kind: "boolean" },
       seoFields,
