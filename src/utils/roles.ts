@@ -1,4 +1,4 @@
-export const ROLES = ["admin", "demoadmin", "user"] as const;
+export const ROLES = ["admin", "user"] as const;
 
 export type UserRole = (typeof ROLES)[number];
 
@@ -6,7 +6,7 @@ export const normalizeRole = (role?: string | null) => (role || "").toLowerCase(
 
 export const isAdminRole = (role?: string | null) => {
   const normalized = normalizeRole(role);
-  return normalized === "admin" || normalized === "demoadmin";
+  return normalized === "admin";
 };
 
 export function hasRole(userRole: unknown, allowedRole: string): boolean {

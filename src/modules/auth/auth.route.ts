@@ -11,7 +11,7 @@ router.get(
   requireAuth,
   catchAsync(async (req, res) => {
     const user = req.user;
-    const isAdmin = user?.role === "admin" || user?.role === "demoadmin";
+    const isAdmin = user?.role === "admin";
 
     return sendResponse(res, 200, {
       message: "Token verified",
