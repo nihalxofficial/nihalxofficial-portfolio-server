@@ -476,7 +476,7 @@ const ENTITIES: EntityDef[] = [
           { name: "stack", kind: "list" },
         ],
       },
-      { name: "resumeUrl", kind: "url" },
+      { name: "resumeUrl", kind: "asset" },
     ],
   },
 ];
