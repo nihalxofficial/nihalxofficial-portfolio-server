@@ -822,13 +822,12 @@ async function seed() {
     socialLinks: [
       { platform: "GitHub", url: "https://github.com/nihalxofficial", icon: "Github" },
       { platform: "LinkedIn", url: "https://www.linkedin.com/in/md-nihal-uddin/", icon: "Linkedin" },
-      { platform: "Docker Hub", url: "https://hub.docker.com/u/nihalxofficial", icon: "Container" },
+      { platform: "LeetCode", url: "https://leetcode.com/u/nihalxofficial/", icon: "SiLeetcode" },
       // Extra profiles: edit or add more from Control Centre → Site settings.
       // { platform: "Facebook", url: "", icon: "SiFacebook" },
       // { platform: "Twitter / X", url: "", icon: "SiX" },
       // { platform: "WhatsApp", url: "", icon: "SiWhatsapp" },
       // { platform: "Discord", url: "", icon: "SiDiscord" },
-      // { platform: "LeetCode", url: "", icon: "SiLeetcode" },
       // { platform: "Stack Overflow", url: "", icon: "SiStackoverflow" },
     ],
     resumeUrl: "/Nihal_Full_Stack_Developer_Resume.pdf",
