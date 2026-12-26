@@ -8,13 +8,15 @@ import {
   getProjectBySlug,
 } from "./portfolio.service";
 
-const CACHE_HEADER = "public, s-maxage=60, stale-while-revalidate=300";
+// Short CDN cache: admin saves must show on the public site promptly.
+// The frontend also purges its own cache on save (POST /api/revalidate).
+const CACHE_HEADER = "public, s-maxage=10, stale-while-revalidate=30";
 
 export const getPortfolio = catchAsync(async (_req, res) => {
   const content = await getPortfolioContent();
 
-  // Allow the public site to cache aggressively; admin mutations trigger
-  // revalidation on the frontend through tag based fetch options.
+  // Brief CDN caching only; long s-maxage/SWR here kept stale content
+  // (e.g. old social links) alive for minutes after an admin save.
   res.setHeader("Cache-Control", CACHE_HEADER);
 
   return sendResponse(res, 200, {
