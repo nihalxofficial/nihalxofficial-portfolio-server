@@ -5,7 +5,6 @@ import { SkillModel } from "../skills/skills.model";
 import { ContactMessageModel } from "../contact/contact.model";
 import { MediaAssetModel } from "../media/media.model";
 import { SiteSettingsModel } from "../settings/settings.model";
-import { NavigationModel } from "../navigation/navigation.model";
 import { SectionModel } from "../sections/sections.model";
 import { ApiError } from "../../utils/apiError";
 import { parsePagination } from "../../utils/sendResponse";
@@ -258,29 +257,6 @@ export async function getOverview() {
     recentMessages,
     siteName: settings?.siteName ?? "",
   };
-}
-
-// ─── Navigation Reorder ──────────────────────────────────────────────────────
-
-export async function reorderNavigationItems(items: Array<{ id?: string; _id?: string; order: number }>) {
-  const operations = items
-    .filter((item) => item.id || item._id)
-    .map((item) => {
-      const id = String(item._id || item.id);
-      assertObjectId(id);
-      return {
-        updateOne: {
-          filter: { _id: new Types.ObjectId(id) },
-          update: { $set: { order: item.order } },
-        },
-      };
-    });
-
-  if (operations.length > 0) {
-    await NavigationModel.bulkWrite(operations);
-  }
-
-  return NavigationModel.find({}).sort({ order: 1 }).lean();
 }
 
 // ─── Component Visibility ───────────────────────────────────────────────────

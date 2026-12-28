@@ -13,7 +13,6 @@ import {
   patchEntity,
   patchVisibility,
   readEntity,
-  reorderNav,
 } from "./content.controller";
 import { createSchemaFor, getEntity, updateSchemaFor } from "./content.registry";
 
@@ -52,8 +51,7 @@ contentRouter.use(requireAuth, requireRole("admin"));
 contentRouter.get("/overview", overview);
 contentRouter.get("/content/describe", describeEntities);
 
-// Navigation Reordering & Components Visibility
-contentRouter.post("/navigation/reorder", reorderNav);
+// Component Visibility
 contentRouter.get("/components/visibility", getVisibility);
 contentRouter.patch("/components/visibility/:componentKey", patchVisibility);
 

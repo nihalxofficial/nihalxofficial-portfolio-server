@@ -10,7 +10,6 @@ import {
   getOverview,
   listContent,
   removeContent,
-  reorderNavigationItems,
   updateComponentVisibility,
   updateContent,
 } from "./content.service";
@@ -91,15 +90,6 @@ export async function deleteEntity(req: Request, res: Response) {
 export async function overview(_req: Request, res: Response) {
   const data = await getOverview();
   return sendResponse(res, 200, { message: "Dashboard overview", data });
-}
-
-export async function reorderNav(req: Request, res: Response) {
-  const items = req.body?.items || req.body;
-  if (!Array.isArray(items)) {
-    throw ApiError.badRequest("Items array is required");
-  }
-  const data = await reorderNavigationItems(items);
-  return sendResponse(res, 200, { message: "Navigation reordered", data });
 }
 
 export async function getVisibility(_req: Request, res: Response) {
