@@ -505,6 +505,9 @@ const skills: Array<{
   { name: "Docker", category: "Tech Stack", icon: "SiDocker", brandColor: "#2496ED", proficiency: "advanced", order: 15 },
   { name: "Git", category: "Tech Stack", icon: "SiGit", brandColor: "#F05032", proficiency: "expert", order: 16 },
   { name: "Postman", category: "Tech Stack", icon: "SiPostman", brandColor: "#FF6C37", proficiency: "expert", order: 18 },
+  { name: "JWT", category: "Tech Stack", icon: "SiJsonwebtokens", brandColor: "#F0448A", proficiency: "advanced", order: 19 },
+  { name: "Stripe", category: "Tech Stack", icon: "SiStripe", brandColor: "#635BFF", proficiency: "advanced", order: 20 },
+  { name: "React Native", category: "Tech Stack", icon: "SiReact", brandColor: "#61DAFB", proficiency: "familiar", order: 21 },
   { name: "GitHub", category: "Other Tools", icon: "SiGithub", brandColor: "#FFFFFF", proficiency: "expert", order: 3 },
   { name: "Neon", category: "Other Tools", icon: "SiNeon", brandColor: "#00E5BF", proficiency: "familiar", order: 6 },
 ];
