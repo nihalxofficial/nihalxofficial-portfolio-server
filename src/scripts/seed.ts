@@ -663,7 +663,7 @@ async function seed() {
   await ExperienceModel.insertMany([
     {
       organization: "bdsoft.org",
-      role: "Frontend Developer Intern",
+      role: "Full Stack Development Intern",
       employmentType: "Internship",
       location: "Remote / Hybrid",
       startDate: "Jul 25, 2026",
@@ -671,8 +671,8 @@ async function seed() {
       isCurrent: true,
       status: "current",
       description:
-        "Building production frontend features with React and Next.js, working alongside the product team on real client interfaces.",
-      technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+        "Building full-stack production web applications with Next.js, TypeScript, Express, MongoDB, PostgreSQL and Zod, collaborating with the product team on real client features.",
+      technologies: ["TypeScript", "Next.js", "Express", "MongoDB", "PostgreSQL", "Zod"],
       order: 1,
     },
     {
